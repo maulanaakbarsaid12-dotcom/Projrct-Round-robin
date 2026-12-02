@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulasi Round Robin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Simulasi Round Robin</h1>
+      <p>Masukkan proses dan time quantum, lalu lihat urutan CPU mengerjakannya.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="t-input">
+      <h2 id="t-input">Data proses</h2>
+      <div class="quantum">
+        <label for="quantum">Time quantum</label>
+        <input id="quantum" type="number" min="1" value="3">
+      </div>
+
+      <table id="input-table">
+        <thead>
+          <tr><th>Proses</th><th>Waktu datang</th><th>Waktu eksekusi</th><th><span class="sr">Hapus</span></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <div class="actions">
+        <button type="button" id="add" class="ghost">Tambah proses</button>
+        <button type="button" id="run">Jalankan simulasi</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section class="panel" id="result" hidden aria-labelledby="t-gantt">
+      <h2 id="t-gantt">Diagram Gantt</h2>
+      <div class="gantt-scroll">
+        <div id="gantt" class="gantt"></div>
+      </div>
+      <button type="button" id="replay" class="ghost">Putar ulang animasi</button>
+
+      <h2 id="t-hasil">Hasil per proses</h2>
+      <div class="table-scroll">
+        <table id="out-table">
+          <thead>
+            <tr><th>Proses</th><th>Datang</th><th>Eksekusi</th><th>Selesai</th><th>Turnaround</th><th>Waiting</th></tr>
+          </thead>
+          <tbody id="out-rows"></tbody>
+        </table>
+      </div>
+
+      <h2 id="t-hitung">Perhitungan</h2>
+      <div id="calc" class="calc"></div>
+
+      <dl class="avg">
+        <div><dt>Rata-rata turnaround</dt><dd id="avg-tat">0</dd></div>
+        <div><dt>Rata-rata waiting</dt><dd id="avg-wt">0</dd></div>
+      </dl>
+      <p class="note">Turnaround = waktu selesai − waktu datang. Waiting = turnaround − waktu eksekusi.</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
